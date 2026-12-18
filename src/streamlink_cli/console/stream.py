@@ -19,7 +19,7 @@ class ConsoleStatusMessage(str):
 
 
 class ConsoleOutputStream(StreamWrapper):
-    def __new__(cls, stream: TextIOWrapper) -> ConsoleOutputStream:
+    def __new__(cls, stream: TextIOWrapper) -> ConsoleOutputStream:  # ruff: ignore[non-self-return-type]
         if stream.isatty():
             if (
                 is_win32
@@ -77,7 +77,7 @@ class ConsoleOutputStream(StreamWrapper):
             if self._stream.closed:
                 raise ValueError("I/O operation on closed file.")
 
-            if type(s) is not ConsoleStatusMessage:
+            if type(s) is not ConsoleStatusMessage:  # ruff: ignore[collapsible-if]
                 if lines := "".join(self._get_lines(s)):
                     written = self._stream.write(lines)
 
